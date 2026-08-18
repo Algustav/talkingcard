@@ -1,0 +1,2 @@
+import { cards } from "../../lib/cards-data.js";
+export default async function CardPage({params}:{params:Promise<{slug:string[]}>}) { const {slug}=await params; const card=cards.find((c:any)=>c.slug===slug.join("/")); if(!card)return <main className="page">未找到卡片</main>; return <main className="page"><a href="/">← 返回卡片库</a><p className="meta">{card.category} · {card.date}</p><h1>{card.title}</h1><blockquote>{card.summary}</blockquote><div dangerouslySetInnerHTML={{__html:card.bodyHtml}} /></main>; }
